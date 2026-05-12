@@ -15,7 +15,7 @@ Built as part of **Actividad Obligatoria 2 — API Explorer**.
 
 ### Installation
 
-bash:
+```bash
 # Clone the repository
 git clone https://github.com/your-username/digimon-explorer.git
 
@@ -24,20 +24,23 @@ cd digimon-explorer
 
 # Install dependencies
 npm install
+```
 
 ### Environment Variables
 
 Create a '.env' file in the root of the project (same level as 'package.json'):
 
-env:
+```env:
 VITE_API_URL=https://your-api-url-here.com/api
+```
 
 > ⚠️ Never commit your '.env' file. Make sure it's listed in '.gitignore'.
 
 ### Run the development server
 
-bash:
+```bash
 npm run dev
+```
 
 Open [http://localhost:5173](http://localhost:5173) in your browser.
 
