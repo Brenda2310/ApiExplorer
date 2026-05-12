@@ -1,73 +1,90 @@
-# React + TypeScript + Vite
+# Digimon Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript app that lets you explore and search Digimon using the [Digimon API](https://digimon-api.vercel.app/).
 
-Currently, two official plugins are available:
+Built as part of **Actividad Obligatoria 2 — API Explorer**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
 
-## Expanding the ESLint configuration
+- Node.js 18+
+- npm
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Installation
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+bash:
+# Clone the repository
+git clone https://github.com/your-username/digimon-explorer.git
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# Navigate into the project
+cd digimon-explorer
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Install dependencies
+npm install
+
+### Environment Variables
+
+Create a '.env' file in the root of the project (same level as 'package.json'):
+
+env:
+VITE_API_URL=https://your-api-url-here.com/api
+
+> ⚠️ Never commit your '.env' file. Make sure it's listed in '.gitignore'.
+
+### Run the development server
+
+bash:
+npm run dev
+
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+---
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── CardGrid.tsx        # Renders the grid of Digimon cards
+│   ├── CardItem.tsx        # Individual Digimon card
+│   ├── CustomFooter.tsx    # Footer with copyright and year
+│   ├── CustomHeader.tsx    # Header with title and subtitle
+│   ├── CustomMain.tsx      # Main layout container
+│   ├── SearchBar.tsx       # Search input and submit button
+│   └── TagHistory.tsx      # Recent searches tag list
+├── services/
+│   └── digimonService.ts   # API fetch function
+├── types/
+│   └── Digimon.ts          # Digimon interface
+├── App.tsx
+├── App.css
+└── main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Features
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+-  Partial search — find Digimon by any part of their name (e.g. "agu" finds Agumon)
+-  Search history — recent searches appear as clickable tags below the search bar
+-  Single fetch — all Digimon are loaded once on mount and filtered locally for fast performance
+
+---
+
+## Tech Stack
+
+- [React](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vitejs.dev/)
+- [Digimon API](https://digimon-api.vercel.app/)
+
+---
+
+## Notes
+
+- The 'any' type is strictly forbidden throughout the project.
+- All component props are typed via explicit interfaces.
+- API URL is stored in '.env' and accessed via 'import.meta.env.VITE_API_URL'.
